@@ -1,7 +1,5 @@
-# langgraph/models/state.py
-from typing import Optional, List, Dict
 from pydantic import BaseModel
-
+from typing import List, Dict, Optional
 
 class AgentState(BaseModel):
     question: str

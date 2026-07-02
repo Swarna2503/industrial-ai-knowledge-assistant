@@ -1,22 +1,27 @@
-# langgraph/nodes/retriever_agent.py
-from ..models.state import AgentState
-
+from backend.langgraph.models.state import AgentState
+from backend.app.services.mcp_client import MCPClientWrapper
 
 class RetrieverAgentNode:
-    """
-    Executes MCP tool calls.
-    For now, returns stubbed data.
-    """
+    def __init__(self):
+        self.client = MCPClientWrapper()
 
-    async def run(self, state: AgentState, tools: list[str]) -> AgentState:
-        # Stub responses — will be replaced with real MCP calls in Module 3
+    async def run(self, state: AgentState, tools: list[str]):
+        question = state.question
+        equipment_name = question.split()[-1].strip("?.,")
+
         if "search_documents" in tools:
-            state.documents = [{"title": "Pump Installation Guide", "content": "Stub document content"}]
+            state.documents = await self.client.call_tool(
+                "search_documents", {"query": question}
+            )
 
-        if "query_snowflake" in tools:
-            state.snowflake_rows = [{"equipment_id": "PumpA", "last_service": "2024-01-10"}]
+        if "query_database" in tools:
+            state.snowflake_rows = await self.client.call_tool(
+                "query_database", {"equipment_name": equipment_name}
+            )
 
         if "graph_lookup" in tools:
-            state.graph_results = [{"node": "PumpA", "relation": "LOCATED_AT", "target": "Plant1"}]
+            state.graph_results = await self.client.call_tool(
+                "graph_lookup", {"equipment_name": equipment_name}
+            )
 
         return state

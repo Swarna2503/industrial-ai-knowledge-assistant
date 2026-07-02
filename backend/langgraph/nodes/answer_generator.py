@@ -1,13 +1,7 @@
-# langgraph/nodes/answer_generator.py
-from ..models.state import AgentState
-
+from backend.langgraph.models.state import AgentState
 
 class AnswerGeneratorNode:
-    """
-    Combines retrieved data into a final answer.
-    """
-
-    async def run(self, state: AgentState) -> AgentState:
+    async def run(self, state: AgentState):
         parts = []
 
         if state.documents:
@@ -19,9 +13,5 @@ class AnswerGeneratorNode:
         if state.graph_results:
             parts.append("Retrieved graph relationships from Neo4j.")
 
-        if not parts:
-            state.final_answer = "No data retrieved."
-        else:
-            state.final_answer = " ".join(parts)
-
+        state.final_answer = " ".join(parts) if parts else "No data retrieved."
         return state

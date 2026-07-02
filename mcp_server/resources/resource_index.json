@@ -1,0 +1,13 @@
+[
+  {
+    "uri": "file:///equipment_schema.json",
+    "name": "equipment_schema.json",
+    "title": "Unified Equipment Schema",
+    "description": "Snowflake + Neo4j unified schema",
+    "mimeType": "application/json",
+    "annotations": {
+      "audience": ["assistant"],
+      "priority": 1.0
+    }
+  }
+]

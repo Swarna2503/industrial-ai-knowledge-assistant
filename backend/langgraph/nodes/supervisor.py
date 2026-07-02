@@ -1,28 +1,19 @@
-# langgraph/nodes/supervisor.py
-from typing import List
-from ..models.state import AgentState
-
+from backend.langgraph.models.state import AgentState
 
 class SupervisorNode:
-    """
-    Decides which MCP tools should be invoked.
-    """
-
-    @staticmethod
-    def route(state: AgentState) -> List[str]:
+    def route(self, state: AgentState):
         q = state.question.lower()
         tools = []
 
-        if any(x in q for x in ["manual", "procedure", "document", "guide"]):
+        if any(x in q for x in ["manual", "procedure", "document"]):
             tools.append("search_documents")
 
-        if any(x in q for x in ["maintenance", "serviced", "history", "last service"]):
-            tools.append("query_snowflake")
+        if any(x in q for x in ["maintenance", "serviced", "history"]):
+            tools.append("query_database")
 
-        if any(x in q for x in ["located", "plant", "graph", "relationship"]):
+        if any(x in q for x in ["located", "plant", "graph"]):
             tools.append("graph_lookup")
 
-        # If nothing matched, default to document search
         if not tools:
             tools.append("search_documents")
 
